@@ -14,7 +14,7 @@
     "validacao_estrutural": "EdiLabs — Esforços e Armação Verificados (OK-02)"
   },
   "pasta_atual_google_drive": "https://drive.google.com/drive/folders/1EaQwF3lrETIpNE_2EWlWYEcWWFA_uAyn",
-  "ultima_versao": "RF.13_SLMB_COMPLETO_FAMILIAS_DISCIPLINAS_LO.ifc",
+  "ultima_versao": "RF.14_SLMB_COMPLETO_HID_CLASH_FREE_LO.ifc",
   "revisoes_sequenciais": [
     {
       "rev": "RF.00",
@@ -91,6 +91,20 @@
       "clashes_3d_detectados": 1611,
       "clashes_criticos": 22,
       "status": "LO_CONSOLIDADO_FAMILIAS_DISCIPLINAS"
+    },
+    {
+      "rev": "RF.14",
+      "arquivo": "RF.14_SLMB_COMPLETO_HID_CLASH_FREE_LO.ifc",
+      "sha256": "0d66a7acbcf98ac41643e8125021678278c901d61213e13d9e752cf1225c8aae",
+      "size_bytes": 10261498,
+      "familias_ifc": 11,
+      "sistemas_disciplinares": 16,
+      "clashes_criticos": 0,
+      "clashes_rigidos_total": 0,
+      "luvas_estruturais_nbr6118_validadas": 2,
+      "contatos_pav_esperados": 2202,
+      "status": "LO_VALIDADO_0_CLASHES_CRITICOS",
+      "luvas_aberturas_nbr_validadas": 58
     }
   ],
   "dxfs_lo_corrigidos": [
