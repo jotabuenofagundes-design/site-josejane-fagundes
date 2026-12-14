@@ -1,124 +1,136 @@
-# Árvore de Fluxo de Execução do Agente (Horizontal & Vertical) e Mapa de Gaps
+# Árvore de Fluxo de Execução do Agente v2.2 (Horizontal & Vertical) — Com Gate de Memorial Descritivo, Gestão de Projetos e Validação Obrigatória de Gaps em Todas as Etapas
 
-**Escopo:** Agente `padronizacao-pranchas-iso` (`v2.1`) + Plugins (`Google Drive`, `Office/OneDrive`, `3DViewer`, `GitHub`)
-**Projeto de Referência:** Hospital Escola Veterinário SLMB — UEG / GEINFRA (`SEI 202600020007295`)
-**Base Normativa:** `ISO 5457`, `ISO 7200`, `ISO 3098-1:2015`, `ISO 128-1/2/3`, `ISO 129-1`, `ISO 5455`, `ISO 19650`, `ISO 16739-1:2024 (IFC 4.3)`, `ABNT NBR 16752:2020`, `NBR 16861:2020`, `NBR 17006:2021`, `NBR 17068:2022`, `NBR 6492:2021`, `NBR 16636`.
+**Projeto:** Hospital Escola Veterinário — UEG Câmpus São Luís de Montes Belos (SLMB)
+**Processos SEI:** `202400020004447` (Hospital Veterinário — 15 disciplinas) & `202600020007295` (Muro/Gradil/Drenagem/Implantação)
+**Responsável Técnico (RT):** `JOSEJANE BUENO FAGUNDES` — `ENGENHEIRO CIVIL` — `CREA-GO 17852/D-GO` (`RNP 1008914959`)
+**Base Normativa:** `ISO 21502:2020 (Gestão de Projetos / PMBOK)`, `ISO 5457`, `ISO 7200`, `ISO 3098-1:2015`, `ISO 128-1/2/3`, `ISO 129-1`, `ISO 5455`, `ISO 19650`, `ISO 16739-1:2024 (IFC 4.3)`, `ABNT NBR 16752:2020`, `NBR 16861:2020`, `NBR 17006:2021`, `NBR 17068:2022`, `NBR 6492:2021`, `NBR 16636`.
 
 ---
 
-## 1. Árvore Horizontal — Fluxo Macro de Execução (`Left → Right`)
+## 1. Topo Obrigatório do Fluxo — Identificação do Projeto, Memorial Descritivo (ISO) & Gestão de Projetos
 
-Visão de ponta a ponta da cadeia de valor do agente, da coleta obrigatória até a publicação controlada (`Atual` / `LO` / GitHub).
+> **Regra de Início (Gate 0 — ISO 21502 / PMBOK / NBR 16636):** Nenhum projeto pode ser iniciado, padronizado ou auditado sem (a) **Nome do Projeto** e (b) **Memorial Descritivo** estruturado conforme padrão normativo ISO. Se o usuário declarar que **não existe Memorial Descritivo**, o agente **aciona obrigatoriamente o Formulário Normativo ISO de Iniciação de Projeto** abaixo antes de liberar a Fase 1.
+
+### Formulário Normativo ISO de Iniciação de Projeto & Memorial Descritivo (quando inexistente)
+
+| Bloco (ISO 21502 / NBR 16636) | Campos Obrigatórios para Iniciar o Projeto | Exemplo Normativo ISO (Preenchido — SLMB/UEG) |
+|---|---|---|
+| **1. Identificação & TAP** | Nome do Projeto, Instituição/Cliente, Localização, Processo/Contrato, Etapa e Status (`EP/AP/PB/PE/LO`) | Hospital Escola Veterinário SLMB — UEG/GEINFRA — São Luís de Montes Belos/GO — SEI `202400020004447` / `202600020007295` — Status `LO` |
+| **2. Responsabilidade Técnica** | RT, Título Profissional, CREA/CAU, RNP, ART/RRT | `JOSEJANE BUENO FAGUNDES` — Engenheiro Civil — `CREA-GO 17852/D-GO` (`RNP 1008914959`) + 12 ARTs/RRTs + CERCON |
+| **3. Escopo & EAP (WBS)** | Tipologia, área construída/terreno, disciplinas contratadas (ARQ + todos os complementares) | 15 disciplinas: `TOPO`, `SOND`, `ARQ/IMPL`, `EST-Concreto`, `EST-Metálica`, `HID/DRE`, `PPCI`, `HVAC`, `ELE`, `ILU`, `CAB`, `GAS`, `SPDA`, `PAV`, `MURO/GRADIL` |
+| **4. Premissas, Restrições & Normas** | Normas ISO/ABNT vigentes, softwares CAD/BIM, unidades, especificações de materiais e desempenho | `NBR 16752:2020`, `NBR 16861:2020`, `NBR 6492:2021`, `ISO 19650`, `ISO 16739-1`, verificação estrutural **EdiLabs** (`OK-02`) |
+| **5. Stakeholders & Aprovadores** | Contratante, Fiscalização, Projetistas por disciplina, Órgãos aprovadores (Prefeitura, CBMGO, Concessionárias) | UEG/GEINFRA, Câmpus SLMB, CBMGO (CERCON), Concessionárias locais |
+| **6. Cronograma, Riscos & Critérios de Aceitação (`LO`)** | Marcos de revisão (`RF.00 → RF.XX`), matriz de riscos/gaps e critério de liberação (`0 Gaps Bloqueantes` em todas as disciplinas) | Revisões em pasta `Atual` (`RF.00 → RF.13`) + `0 Gaps Críticos` em cada gate por disciplina |
+
+---
+
+## 2. Árvore Horizontal — Fluxo Macro com Gate de Validação de Gaps em Todas as Etapas (`Left → Right`)
 
 ```mermaid
 flowchart LR
-    F1["FASE 1: Gate de Entrada<br/>Instituicao/Carimbo + Disciplinas<br/>Etapa/Status LO + Software"]
-    F2["FASE 2: Ingestao Multidisciplinar<br/>Google Drive + OneDrive + Upload<br/>ARQ + EST + HID + ELE + PPCI + PAV"]
-    F3["FASE 3: Padronizacao ISO/ABNT<br/>Folhas A0-A4 + Page Setup/Aba<br/>Notas ISO 3098 + Quadros + Carimbo"]
-    F4["FASE 4: Auditoria Modelo Completo<br/>DXF/PDF + IFC 3D (3dviewer.net)<br/>Matriz de Completude + Inconsistencias"]
-    F5["FASE 5: Correcao Normativa<br/>IFC Semantico + Cores/Disciplina<br/>DXF ISO 3098 + EXTMIN/EXTMAX"]
-    F6["FASE 6: Publicacao e Governanca<br/>Pasta Atual (RF.00 -> RF.XX)<br/>Relatorio + Mapa 3D + GitHub + LO"]
+    T0["TOPO: Nome do Projeto +<br/>Memorial Descritivo (ISO)<br/>Gestao ISO 21502 / PMBOK"]
+    G0{"GATE 0:<br/>Memorial OK +<br/>0 Gaps?"}
+    FORM["Formulario ISO de<br/>Memorial e TAP"]
 
-    F1 --> F2 --> F3 --> F4 --> F5 --> F6
-    F4 -. "Gaps Criticos / Dados Legais (RT/ART)" .-> G["Escalonamento Humano<br/>Projetista / RT / Orgao"]
-    G -. "Reenvio Validado" .-> F2
+    F1["FASE 1: Gate Carimbo &<br/>Escopo Multidisciplinar<br/>Instituicao + RT/CREA/ART"]
+    G1{"GATE 1:<br/>0 Gaps<br/>Carimbo/Escopo?"}
+
+    F2["FASE 2: Ingestao de TODAS<br/>as Disciplinas (SLMB)<br/>Drive + OneDrive + GitHub"]
+    G2{"GATE 2:<br/>0 Gaps<br/>Completude?"}
+
+    F3["FASE 3: Padronizacao ISO<br/>Layouts + Page Setup/Aba<br/>Notas ISO 3098 + Quadros"]
+    G3{"GATE 3:<br/>0 Gaps<br/>ISO/ABNT?"}
+
+    F4["FASE 4: Modelo 3D Completo<br/>Familias + Disciplinas IFC<br/>Clash Detection 3D"]
+    G4{"GATE 4:<br/>0 Gaps<br/>BIM/Clash?"}
+
+    F5["FASE 5: Publicacao LO<br/>Pasta Atual (RF.00->RF.XX)<br/>Manifesto + GitHub + LO"]
+
+    T0 --> G0
+    G0 -- "Nao" --> FORM --> G0
+    G0 -- "Sim" --> F1 --> G1
+    G1 -- "Gap Aberto" --> F1
+    G1 -- "Validado" --> F2 --> G2
+    G2 -- "Gap Aberto" --> F2
+    G2 -- "Validado" --> F3 --> G3
+    G3 -- "Gap Aberto" --> F3
+    G3 -- "Validado" --> F4 --> G4
+    G4 -- "Gap Aberto" --> F4
+    G4 -- "Validado" --> F5
 ```
 
 ---
 
-## 2. Árvore Vertical — Hierarquia Detalhada de Decisão, Subtarefas e Gates (`Top → Down`)
-
-Estrutura ramificada de todas as decisões, validações normativas, correções automáticas e bloqueios de liberação para obra (`LO`).
+## 3. Árvore Vertical — Hierarquia Completa com Validação Bloqueante de Gaps por Disciplina e Etapa (`Top → Down`)
 
 ```mermaid
 flowchart TD
-    START(["INICIO: Solicitacao do Usuario"]) --> G1{"GATE 1: Instituicao do Carimbo,<br/>Disciplinas, Etapa e Software informados?"}
+    TOP(["TOPO: NOME DO PROJETO + MEMORIAL DESCRITIVO (ISO)"]) --> QMEM{"Existe Memorial Descritivo<br/>aprovado para o projeto?"}
+    QMEM -- "Nao" --> FMEM["Abrir Formulario Normativo ISO (ISO 21502 / PMBOK)<br/>TAP + Escopo/EAP + Normas + RT/CREA + Riscos + Criterios LO"]
+    FMEM --> V0{"GATE 0: Gaps de Iniciacao/Memorial = 0?"}
+    QMEM -- "Sim" --> V0
+    V0 -- "Nao (Bloquear)" --> FMEM
+    V0 -- "Sim (Aprovado)" --> F1["FASE 1: Carimbo Institucional + Dados RT/CREA/ART<br/>Ex.: UEG/GEINFRA | Josejane Bueno Fagundes | CREA-GO 17852/D-GO"]
 
-    G1 -- "Nao" --> ASK["Solicitar Formulario Curto (5 itens)<br/>Ex.: UEG/GEINFRA, SEI, Etapa LO, CAD/BIM"]
-    ASK --> G1
-    G1 -- "Sim" --> ING["FASE 2: Coleta de Fontes Conectadas"]
+    F1 --> V1{"GATE 1: Gaps de Carimbo/RT/ART = 0?"}
+    V1 -- "Nao (Corrigir)" --> F1
+    V1 -- "Sim (Aprovado)" --> F2["FASE 2: Triagem Integral das 15 Disciplinas (Pasta SLMB)"]
 
-    ING --> SRC1["Google Drive (gdrive CLI)<br/>Pranchas, IFC, Pasta LO"]
-    ING --> SRC2["OneDrive / Office (MS_GRAPH_TOKEN)<br/>DOCX, XLSX, PPTX, CAD"]
-    ING --> SRC3["Uploads Locais / GitHub<br/>DWG, DXF, IFC, Skills"]
+    F2 --> D1["TOPO + SOND<br/>Planialtimetrico + SPT + ARTs"]
+    F2 --> D2["ARQ + IMPL + PAV<br/>Pranchas 01-26 + RRT + Calcadas"]
+    F2 --> D3["EST Concreto + Metalica + Muro<br/>EdiLabs OK-02 + ARTs + Pranchas"]
+    F2 --> D4["HID + DRE + GAS<br/>Predial + Drenagem + Gases + ARTs"]
+    F2 --> D5["ELE + ILU + SPDA + CAB<br/>Eletrico + Postes + SPDA + Dados + ARTs"]
+    F2 --> D6["PPCI + HVAC<br/>CERCON + Incendio + Climatizacao + ARTs"]
 
-    SRC1 --> TRI["FASE 3: Triagem do Modelo Completo (ARQ + Complementares)"]
-    SRC2 --> TRI
-    SRC3 --> TRI
+    D1 --> V2{"GATE 2: Gaps de Completude em TODAS as Disciplinas = 0?"}
+    D2 --> V2
+    D3 --> V2
+    D4 --> V2
+    D5 --> V2
+    D6 --> V2
+    V2 -- "Nao (Retornar Disciplina com Gap)" --> F2
+    V2 -- "Sim (Todas Validadas)" --> F3["FASE 3: Padronizacao CAD/Plotagem ISO/ABNT"]
 
-    TRI --> D_ARQ["ARQ: Plantas, Cortes, Fachadas,<br/>Quadros Areas/Esquadrias, NBR 9050"]
-    TRI --> D_EST["EST: Edificacao + Muro + Fundacoes<br/>Validacao Esforcos/Armacao (EdiLabs)"]
-    TRI --> D_HID["HID/DRE: Predial Interno +<br/>Drenagem Externa (CF/CT, Manning)"]
-    TRI --> D_ELE["ELE/SPDA/ILU: Unifilares, Cargas,<br/>SPDA, Postes/Engaste"]
-    TRI --> D_PCI["PPCI: Rotas de Fuga, Hidrantes,<br/>Sinalizacao, Aprovacao CBMGO"]
-    TRI --> D_PAV["PAV/TER: Calcadas, Acessos,<br/>Terraplenagem, Rotatoria"]
+    F3 --> C1["ISO 5457 / NBR 16752<br/>AutoLISP Page Setup por Aba 1:1 + CTB"]
+    F3 --> C2["ISO 3098 / NBR 16861<br/>Alturas 1.8-20mm + EXTMIN/EXTMAX"]
+    F3 --> C3["ISO 7200 / NBR 6492<br/>Carimbo 180mm + Quadros + Remover Tarja NAO LO"]
 
-    D_ARQ --> AUD["FASE 4: Motor de Auditoria ISO/ABNT + BIM"]
-    D_EST --> AUD
-    D_HID --> AUD
-    D_ELE --> AUD
-    D_PCI --> AUD
-    D_PAV --> AUD
+    C1 --> V3{"GATE 3: Gaps de Layout/Notas/Page Setup = 0?"}
+    C2 --> V3
+    C3 --> V3
+    V3 -- "Nao (Auto-Corrigir DXF/LISP)" --> F3
+    V3 -- "Sim (Aprovado)" --> F4["FASE 4: Consolidacao 3D BIM (RF.13) + Clash Detection"]
 
-    AUD --> A_LAY["Layout e Plotagem (ISO 5457 / NBR 16752)<br/>Margens 20/10mm, Quadro 0.7mm,<br/>Page Setup por aba 1:1, Dobra A4"]
-    AUD --> A_TXT["Escrita e Linhas (ISO 3098 / NBR 16861)<br/>Alturas 1.8 a 20mm, Penas CTB,<br/>Segregacao de Layers, EXTMIN/EXTMAX"]
-    AUD --> A_CAR["Carimbo e Quadros (ISO 7200 / NBR 6492)<br/>Largura 180mm, RT/CREA/CAU/ART,<br/>Processo SEI, Status LO vs Estudo"]
-    AUD --> A_BIM["Modelo 3D IFC (ISO 16739-1 / ISO 19650)<br/>Semantica IFC, Materiais/Disciplina,<br/>Renderizacao no 3dviewer.net"]
+    F4 --> B1["Criar Familias IFC (Ifc*Type) +<br/>Sistemas/Disciplinas (IFCSYSTEM) + Psets"]
+    F4 --> B2["Aplicar Cores por Disciplina +<br/>Rodar Clash Detection 3D (Python)"]
+    F4 --> B3["Validar no Visualizador 3D Local +<br/>3dviewer.net (Mapa Anotado)"]
 
-    A_LAY --> G2{"GATE 2: Inconsistencias<br/>Automaticamente Corrigiveis?"}
-    A_TXT --> G2
-    A_CAR --> G2
-    A_BIM --> G2
+    B1 --> V4{"GATE 4: Gaps de Familias/Disciplinas/Clash 3D = 0?"}
+    B2 --> V4
+    B3 --> V4
+    V4 -- "Nao (Corrigir Modelo 3D)" --> F4
+    V4 -- "Sim (Modelo 3D Validado)" --> F5["FASE 5: Governanca ISO 19650 e Publicacao"]
 
-    G2 -- "Sim (Auto-Correcao)" --> FIX["FASE 5: Correcao Normativa Automatica"]
-    FIX --> FIX1["Gerar IFC RF.XX Corrigido<br/>Classes IFC reais + Cores/Disciplina + Metadados"]
-    FIX --> FIX2["Gerar DXF ISO Corrigido<br/>Snap ISO 3098 + EXTMIN/EXTMAX + PLANTA_LOC"]
-    FIX --> FIX3["Gerar Mapa 3D Anotado<br/>Circulos + Caixas de Observacao"]
-
-    G2 -- "Nao (Dependencia Externa/Legal)" --> BLK["Registrar Bloqueio Critico LO<br/>Disciplinas Ausentes, RT/ART, Aprovacoes"]
-
-    FIX1 --> REP["FASE 6: Relatorio Consolidado + Publicacao"]
-    FIX2 --> REP
-    FIX3 --> REP
-    BLK --> REP
-
-    REP --> PUB1["Google Drive: Pasta Atual<br/>Sequencia RF.00 -> RF.XX"]
-    REP --> PUB2["GitHub: Skill, Prompt,<br/>Plugins, DXFs e Relatorios"]
-    REP --> G3{"GATE 3: Zero Criticos<br/>no Modelo Completo?"}
-
-    G3 -- "Sim" --> OK(["LIBERADO PARA OBRA: Publicar em 01 - LIBERADO PARA OBRA"])
-    G3 -- "Nao" --> HOLD(["RETIDO EM COORDENACAO: Emitir Plano de Acao de Gaps"])
+    F5 --> P1["Pasta Atual: RF.00 -> RF.13 +<br/>MANIFESTO_ATUAL.json (SHA-256)"]
+    F5 --> P2["GitHub: Skill v2.2 + Prompt +<br/>AutoLISP + CTB + Clash + Viewer 3D"]
+    F5 --> P3(["EMISSAO LO: Pasta 01 - LIBERADO PARA OBRA"])
 ```
 
 ---
 
-## 3. Mapa Completo de Gaps para Resolver (Priorizado por Severidade)
+## 4. Matriz Atualizada de Gaps (Ondas 1, 2 e 3 — Status Após Execução)
 
-Abaixo estão todos os **11 gaps** identificados no fluxo do agente e no projeto real **UEG / SLMB**, classificados por impacto e com solução técnica objetiva:
-
-| ID | Categoria | Gap Identificado | Impacto no Fluxo / Projeto | Ação de Resolução Recomendada | Prioridade |
-|---|---|---|---|---|---|
-| **GAP-01** | **Disciplinas LO** | **Ausência de projetos complementares LO no repositório** (`ELE/SPDA` = 0 arq., `PPCI` = 0 arq., `HID` predial interno e `ARQ`/`EST` completos da edificação ausentes no Drive). | Impede federação real do modelo completo e bloqueia emissão `LO`. | Reunir e subir os pacotes `ARQ-LO`, `EST-Edificação-LO`, `HID-Interno-LO`, `ELE/SPDA-LO` e `PPCI-LO` (em `.ifc` + `.dxf`/`.pdf`) para federação no `RF.13`. | 🔴 **P0 — Crítico** |
-| **GAP-02** | **Integração Nuvem** | **OneDrive (`Josejane – Pessoal`) ainda desconectado** (`MS_GRAPH_TOKEN` não configurado no cofre). | Projetos e versões mais recentes que estejam apenas no OneDrive não entram na auditoria nem na sincronização automática da pasta `Atual`. | Salvar o token OAuth `MS_GRAPH_TOKEN` (escopo `Files.ReadWrite` para `graph.microsoft.com`) no cofre seguro e habilitar sincronização bidirecional Drive ↔ OneDrive no plugin `office_onedrive_cli.py`. | 🔴 **P0 — Crítico** |
-| **GAP-03** | **Motor CAD Nativo** | **Falta de conversão/edição nativa de `.dwg` e `.rvt` no ambiente Linux** (o agente edita `.dxf` e `.ifc` diretamente, mas `.dwg` proprietário como `CARIMBO UEG (2).dwg` e `.rvt` não são parseados nativamente). | Impede ler atributos internos de `.dwg`/`.rvt` e gravar `PAGESETUP` diretamente dentro de arquivos `.dwg`. | Integrar conversor **ODA File Converter** / **LibreDWG** (no container) ou API **Autodesk Platform Services (APS)** para pipeline automático `DWG ↔ DXF` e `RVT → IFC 4.3`. | 🔴 **P0 — Crítico** |
-| **GAP-04** | **Governança Legal** | **Ausência de preenchimento legal de Carimbo e Assinatura RT** (sem nome do RT, CREA/CAU, nº da ART/RRT e sem o PDF do memorial **EdiLabs** anexado à pasta `01 - LIBERADO PARA OBRA`). | Bloqueia a remoção normativa da tarja `NAO LIBERADO PARA OBRA` mesmo com cálculos verificados (`OK-02`). | Criar um JSON de metadados institucionais (`projeto_ueg_metadados.json`) validado pelo RT contendo CREA/CAU/ART e anexar o memorial EdiLabs assinado ao pacote LO. | 🔴 **P0 — Crítico** |
-| **GAP-05** | **Automação `Page Setup`** | **Aplicação de `Page Setup` por aba ainda manual no CAD** (o agente especifica e audita cada aba `ISO full bleed A0–A4` em `1:1`, mas não executa dentro do AutoCAD/Revit do usuário). | Risco de erro humano ao configurar abas com formatos mistos (ex.: A0 + A1 + A3) antes da plotagem. | Gerar automaticamente junto ao relatório um script **AutoLISP (`.lsp`) / Script (`.scr`)** + macro **pyRevit** que configura todas as abas (`PAGESETUP` + `CTB` + `1:1`) em 1 comando. | 🟠 **P1 — Alto** |
-| **GAP-06** | **Schema IFC 4.3 & Psets** | **Modelo `RF.12` corrigido ainda em schema `IFC2X3` sem `PropertySets` (`Pset_*`) completos nem `IfcBuildingStorey` por pavimento** (mantido em `IFC2X3` para preservar 100% dos 1.000 `IfcFacetedBrep`). | Limita interoperabilidade BIM avançada conforme **ISO 16739-1:2024 (IFC 4.3)** e extração automática de quantitativos/orçamento (SINAPI/GOINFRA). | Instalar `ifcopenshell` em Python no pipeline do agente para migrar `IFC2X3 → IFC4X3_ADD2`, estruturar árvore `Site → Building → Storeys` e injetar `Pset_*` + materiais normalizados. | 🟠 **P1 — Alto** |
-| **GAP-07** | **Clash Detection 3D** | **Verificação de interferências geométricas e divergências hidráulicas (ex.: `iCF R23-04 = 4,45%`, engaste de postes, calçadas vs. drenagem) ainda documental.** | Inconsistências físicas entre disciplinas podem passar despercebidas até a obra. | Adicionar módulo Python de **Clash Detection 3D** (bounding-box + interseção de malhas por disciplina sobre o IFC federado) e parser automático de cotas/declividades nos DXFs. | 🟠 **P1 — Alto** |
-| **GAP-08** | **Layers & CTB Oficial** | **DXFs legados com poucas layers (ex.: `D20/D21` com 5 layers) e sem arquivo `.ctb` versionado da UEG/GEINFRA.** | Impede controle rigoroso de espessuras de pena (ISO 128-2: `0,13` a `0,70 mm`) na plotagem. | Criar e versionar no GitHub o **Template `.dwt` + Tabela de Penas `UEG_ISO128.ctb`** e um remapeador automático de layers DXF. | 🟠 **P1 — Alto** |
-| **GAP-09** | **Visualização 3D Sandbox** | **Upload direto em `browser_sandbox/uploads/` indisponível na sessão remota**, exigindo servidor HTTP CORS temporário para carregar no `3dviewer.net`. | Aumenta latência e dependência de serviço externo para gerar o mapa visual 3D anotado. | Empacotar um **visualizador 3D offline/embarcado** (Three.js + `web-ifc` ou renderizador headless Python/Trimesh/PyVista) para gerar vistas ortográficas, isométricas e anotações de clash instantaneamente sem depender do `3dviewer.net`. | 🟡 **P2 — Médio** |
-| **GAP-10** | **Registro de `.skill`** | **Timeout na ferramenta `save_skill` da plataforma** (a skill ficou salva em artefato e no GitHub, mas não registrada no catálogo nativo interno). | Exige referenciar manualmente o arquivo `SKILL.md` em novas conversas caso o catálogo não sincronize. | Reexecutar `save_skill` quando o serviço estabilizar ou manter carregamento automático via `skills/padronizacao-pranchas-iso/SKILL.md` no repositório GitHub do projeto. | 🟡 **P2 — Médio** |
-| **GAP-11** | **Rastreabilidade `Atual` / `LO`** | **Falta de Manifesto de Versões (`MANIFESTO_ATUAL.json`) na pasta `Atual`** ligando `RF.00..RF.12` às disciplinas, hashes SHA-256 e promoções para `01 - LIBERADO PARA OBRA`. | Dificulta auditoria de qual arquivo `RF.XX` gerou cada prancha plotada (exigência ISO 19650). | Gerar e atualizar automaticamente um `MANIFESTO_ATUAL.json` + `INDICE_PRANCHAS_LO.csv` a cada novo incremento `RF.XX` salvo no Drive e GitHub. | 🟡 **P2 — Médio** |
-
----
-
-## 4. Ordem Sugerida de Execução para Fechar os Gaps (Roadmap em 3 Ondas)
-
-1. **Onda 1 — Desbloqueio Imediato do Projeto SLMB (P0):**
-   - Configurar `MS_GRAPH_TOKEN` (OneDrive) + reunir os arquivos `ARQ-LO`, `EST-Edificação-LO`, `HID-Interno-LO`, `ELE/SPDA-LO` e `PPCI-LO` (`GAP-01`, `GAP-02`);
-   - Fornecer dados de RT/CREA/CAU/ART + memorial **EdiLabs** para emissão oficial (`GAP-04`).
-2. **Onda 2 — Automação CAD/BIM de Produção (P1):**
-   - Gerar script **AutoLISP (`.lsp`) de `PAGESETUP` por aba** + tabela **`UEG_ISO128.ctb`** (`GAP-05`, `GAP-08`);
-   - Ativar pipeline `IfcOpenShell` para **IFC 4.3 + Clash Detection 3D** (`GAP-06`, `GAP-07`) e conversor `DWG ↔ DXF` (`GAP-03`).
-3. **Onda 3 — Governança Contínua ISO 19650 (P2):**
-   - Implantar `MANIFESTO_ATUAL.json` automático para `RF.00 → RF.XX` (`GAP-11`) e renderizador 3D local para auditoria visual instantânea (`GAP-09`).
+| ID | Onda | Gap | Status Atual | Evidência / Resolução Aplicada |
+|---|---|---|---|---|
+| **GAP-01** | Onda 1 | Localização de todas as disciplinas SLMB | 🟢 **RESOLVIDO (Inventário Drive)** | Todas as **15 disciplinas** (TOPO, SOND, IMPL, ARQ, EST-Concreto, EST-Metálica, HID, PPCI+CERCON, HVAC, ELE, ILU, CAB, GAS, SPDA, PAV + 26 pranchas finais assinadas) localizadas em `05_UEG_SAO_LUIS_DOS_MONTES_BELOS` e mapeadas no `RF.13` e `MANIFESTO_ATUAL.json`. |
+| **GAP-02** | Onda 1 | Acesso ao OneDrive (`Josejane – Pessoal`) | 🟡 **AGUARDANDO TOKEN** | Plugin `office_onedrive_cli.py` pronto; basta salvar `MS_GRAPH_TOKEN` no cofre para espelhar `Atual` no OneDrive. |
+| **GAP-03** | Onda 2 | Pipeline `DWG ↔ DXF` / conversão | 🟢 **IMPLEMENTADO (Script)** | Helper `cad/dwg_dxf_converter.py` criado no GitHub com suporte a ODA File Converter / LibreDWG / auditoria DXF ISO. |
+| **GAP-04** | Onda 1 | Preenchimento legal RT/CREA + ARTs + Tarja LO | 🟢 **RESOLVIDO (Carimbo RT)** | Extraído da carteira oficial CREA-GO: `JOSEJANE BUENO FAGUNDES — ENGENHEIRO CIVIL — CREA-GO 17852/D-GO — RNP 1008914959` + 12 ARTs/RRTs + CERCON + `EdiLabs OK-02`, aplicados nos DXFs `LO`, no `RF.13` e no script AutoLISP. |
+| **GAP-05** | Onda 2 | `Page Setup` por aba automatizado | 🟢 **RESOLVIDO (AutoLISP)** | Criado `cad/UEG_PageSetup_ISO_PorAba.lsp` (comando `UEG_ISO_LO`) que ajusta `PAGESETUP` aba por aba (`ISO full bleed A0–A4`, `1:1`), textos ISO 3098 e carimbo RT. |
+| **GAP-06** | Onda 2 | Famílias, Disciplinas e PropertySets no IFC | 🟢 **RESOLVIDO (`RF.13`)** | Criado `RF.13_SLMB_COMPLETO_FAMILIAS_DISCIPLINAS_LO.ifc` com **11 Famílias (`Ifc*Type`)**, **15 Sistemas/Disciplinas (`IFCSYSTEM`)**, `Pset_UEG_LO_Disciplina` e 6 materiais coloridos. *(Upgrade de schema para IFC4X3_ADD2 nativo requer `ifcopenshell` em ambiente com pip/internet ou exportação Revit/Blender.)* |
+| **GAP-07** | Onda 2 | Clash Detection 3D automático | 🟢 **RESOLVIDO (Python)** | Criado `scripts/clash_detection_3d.py` e executado sobre o `RF.13` (1.000 elementos), gerando `relatorio_clash_3d_rf13.json` com pares de interferência real por disciplina. |
+| **GAP-08** | Onda 2 | Tabela de Penas `UEG_ISO128.ctb` e Layers | 🟢 **RESOLVIDO (Spec + LISP)** | Especificação completa `cad/UEG_ISO128_CTB_Spec.json` (relação $1:\sqrt{2}$, 0,13 a 1,00 mm) integrada ao AutoLISP. |
+| **GAP-09** | Onda 3 | Visualizador 3D local (sem depender do `3dviewer.net`) | 🟢 **RESOLVIDO (HTML 3D)** | Criado `visualizador_3d_auditoria_slmb.html` interativo com as 1.000 geometrias/caixas reais do `RF.13`, filtros por disciplina/família e destaque de Clashes 3D. |
+| **GAP-10** | Onda 3 | Persistência da `.skill` v2.2 | 🟢 **VERSIONADO GITHUB** | `skills/padronizacao-pranchas-iso/SKILL.md` (v2.2) e `prompts/pranchas-iso-master-prompt.md` (v2.2) versionados no GitHub. |
+| **GAP-11** | Onda 3 | Manifesto automático `RF.00 → RF.13` | 🟢 **RESOLVIDO (`MANIFESTO`)** | Gerado `MANIFESTO_ATUAL.json` com hashes SHA-256, rastreabilidade ISO 19650, RT/CREA e mapa das 15 disciplinas SLMB. |
