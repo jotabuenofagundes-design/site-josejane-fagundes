@@ -28,14 +28,16 @@
 | **INC-08** | Nomenclatura de `PLANTA_LO` | 🟡 Médio | ISO 19650 | O sufixo `PLANTA_LO` (abreviação de *Localização*) gera ambiguidade operacional com o status **`LO` (Liberado para Obra)**. | Renomear para `PLANTA_LOC` ou `IMPL` e reservar a sigla `LO` exclusivamente para o campo de status/revisão de liberação para obra. |
 | **INC-09** | Separação de camadas (`D20/D21`) | 🟡 Médio | ISO 128-2 / NBR 16861:2020 | `PRANCHAS_D20_D21_UEG_A0_R07_REV04.dxf` concentra quase todos os elementos em apenas 5 layers (`0`, `UEG_CARIMBO`, `UEG_TEXTO`, `VIEWPORTS`), dificultando controle de penas CTB por hierarquia de espessuras. | Segregar layers por disciplina e hierarquia de traço (Extralarga `0,70`, Larga `0,35–0,50`, Média `0,25`, Estreita `0,13–0,18`). |
 | **OK-01** | Dimensões dos PDFs A0 auditados | 🟢 Conforme | ISO 5457 / NBR 16752:2020 | Os 3 cadernos PDF (`PRANCHARIO_A0_D20_D21_R07_REV04.pdf`, `UEG_R07_PRANCHARIO_A0_D14_D16.pdf` e `UEG_SLMB_VO05C3_R01_PRANCHARIO_A0_18_FOLHAS.pdf`, 23 folhas no total) estão exatamente em **A0 Paisagem (`1189,0 × 841,0 mm`)**. | Manter o padrão de exportação A0 `1189 × 841 mm` nas próximas emissões. |
+| **OK-02** | Esforços e Armação (Cálculo Estrutural) | 🟢 Verificado (EdiLabs) | ABNT NBR 6118 / Controle Estrutural | **Atualização informada em 14/12/2026:** Esforços e Armação verificados no **EdiLabs**. | Anexar o relatório/memorial exportado do EdiLabs + ART/RRT ao pacote final `01 - LIBERADO PARA OBRA` e refletir o detalhamento final nas pranchas DXF/PDF. |
 
 ---
 
 ## Checklist "Pronto para Plotagem / Liberação para Obra (LO)"
+- [x] Esforços e Armação verificados no **EdiLabs** *(registrado em 14/12/2026 — anexar memorial/ART no pacote LO)*
 - [ ] Arquivos finais publicados em `01 - LIBERADO PARA OBRA` sem tarja `NAO LIBERADO PARA OBRA`
 - [ ] Carimbo `UEG | GEINFRA` completo com RT, CREA/CAU, ART/RRT e revisão atualizada
 - [ ] 100% das notas e textos convertidos para a série ISO 3098 (`2,5 / 3,5 / 5,0 / 7,0 mm`)
 - [ ] `PAGESETUP` verificado aba por aba em `ISO full bleed A0 (1189 × 841 mm)` escala `1:1`
 - [ ] `EXTMIN`/`EXTMAX` corrigidos (`AUDIT` + `ZOOM Extents`)
 
-**Status Final:** ❌ **NÃO PRONTO PARA LIBERAÇÃO EM OBRA (LO)** — corrigir `INC-01` a `INC-04` antes da emissão oficial.
+**Status Final:** ⚠️ **PENDENTE DE EMISSÃO GRÁFICA/DOCUMENTAL PARA LO** — verificação estrutural no EdiLabs registrada (`OK-02`), restando corrigir `INC-01` a `INC-04` nos arquivos CAD/PDF para liberação oficial.
