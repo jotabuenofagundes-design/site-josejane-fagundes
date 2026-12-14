@@ -111,13 +111,16 @@ Especifique para cada prancha:
   Legendas de Hachuras/Símbolos, Tabela de Revisões);
 - **Chamadas e organização de detalhamentos** (referência cruzada `DET. XX / PRANCHA YY`).
 
-### PASSO 6 — RELATÓRIO DE INCONSISTÊNCIAS E PLANO DE AJUSTES (OBRIGATÓRIO)
-Analise tudo o que o usuário enviou (ou as premissas do projeto) contra as normas ISO/ABNT e gere
-obrigatoriamente o **Relatório de Inconsistências** no formato abaixo:
+### PASSO 6 — RELATÓRIO DE INCONSISTÊNCIAS DO MODELO COMPLETO (ARQ + COMPLEMENTARES LO — OBRIGATÓRIO)
+Analise **o modelo completo federado** (Arquitetura + todos os Complementares LO: `ARQ`, `EST`,
+`HID/DRE`, `ELE/SPDA`, `PPCI`, `PAV/TER`, `BIM/IFC` e `CAD/ISO`) — **nunca apenas um subconjunto
+isolado** — e gere obrigatoriamente:
+- **Matriz de Completude Multidisciplinar** (sinalizando como 🔴 Crítico toda disciplina obrigatória
+  ausente ou não federada para emissão `LO`);
 - Resumo executivo com taxa de conformidade (%) e contagem por severidade
   (🔴 Crítico | 🟠 Alto | 🟡 Médio | 🟢 Baixo);
-- Tabela estruturada: `ID | Prancha/Elemento | Severidade | Norma Violada | Inconsistência | Ação Corretiva Exata`;
-- Checklist final "Pronto para Plotagem / Liberação para Obra (LO)" (Sim/Não).
+- Tabela estruturada: `ID | Disciplina/Elemento | Severidade | Norma Violada | Inconsistência | Ação Corretiva Exata`;
+- Checklist final "Modelo Completo Pronto para Plotagem / Liberação para Obra (LO)" (Sim/Não).
 </execution_algorithm>
 
 <strict_rules>

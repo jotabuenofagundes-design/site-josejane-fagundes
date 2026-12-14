@@ -185,9 +185,11 @@ Cada prancha deve organizar seu espaço em **3 zonas normativas** (NBR 16752:202
 
 ---
 
-### FASE 6 — Auditoria e Relatório de Inconsistências (OBRIGATÓRIO)
+### FASE 6 — Auditoria do Modelo Completo (ARQ + Complementares LO) e Relatório de Inconsistências (OBRIGATÓRIO)
 
-Sempre finalize com um **Relatório Estruturado de Inconsistências e Ajustes**, classificando cada achado por criticidade:
+> **Regra de Escopo Integral:** A auditoria e o mapa visual de inconsistências devem cobrir **SEMPRE o modelo completo federado** (**Arquitetura + todos os Complementares LO**: `ARQ`, `EST`, `HID/DRE`, `ELE/SPDA`, `PPCI`, `PAV/TER`, `BIM/IFC` e `CAD/ISO`), jamais apenas um subconjunto isolado da obra. Caso alguma disciplina obrigatória para `LO` esteja ausente ou não federada no modelo 3D, ela **deve** ser apontada como **🔴 CRÍTICO**.
+
+Sempre finalize com uma **Matriz de Completude Multidisciplinar** + **Relatório Estruturado de Inconsistências e Ajustes**, classificando cada achado por criticidade:
 
 - **🔴 CRÍTICO (Bloqueia aprovação/plotagem):** Erros de escala, **aba de layout com Page Setup / tamanho de página incompatível com as dimensões da folha inserida ou com `Fit to paper` ativado**, ausência de carimbo/RT/registro, margens fora da NBR 16752:2020, textos ilegíveis (< 1,8 mm no papel), conflito de cotas/áreas, prancha obrigatória ausente.
 - **🟠 ALTO (Risco de erro em obra):** Falta de quadros normativos (esquadrias, áreas, cargas), referências cruzadas quebradas (corte/detalhe sem prancha destino), espessuras de pena sem hierarquia, revisão desatualizada.
